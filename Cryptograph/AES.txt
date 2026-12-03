@@ -1,0 +1,429 @@
+Advanced Encryption Standard (AES)
+
+1. What is AES?
+
+AES (Advanced Encryption Standard) is a symmetric block encryption algorithm.
+
+- Published by NIST in 2001.
+- It uses the same key for encryption and decryption.
+- Block size is 128 bits (16 bytes).
+- It works with a 4×4 State Matrix.
+
+Key Sizes
+
+Key Size| Number of Rounds
+128 bits| 10 rounds
+192 bits| 12 rounds
+256 bits| 14 rounds
+
+In this explanation, we use AES-128.
+
+---
+
+2. AES Encryption Steps
+
+AES encryption consists of these operations:
+
+1. Initial AddRoundKey
+2. SubBytes
+3. ShiftRows
+4. MixColumns
+5. AddRoundKey
+
+These operations are repeated in the main rounds.
+
+Note: The final round does not contain MixColumns.
+
+---
+
+3. Block to State
+
+First, we convert the plaintext into a 4×4 matrix called the State Matrix.
+
+Plaintext:
+
+32 43 f6 a8 88 5a 30 8d
+31 31 98 a2 e0 37 07 34
+
+Original Key:
+
+2b 7e 15 16 28 ae d2 a6
+ab f7 15 88 09 cf 4f 3c
+
+The State Matrix is filled column by column.
+
+Plaintext State:
+
+32 88 31 e0
+43 5a 31 37
+f6 30 98 07
+a8 8d a2 34
+
+Key Matrix:
+
+2b 28 ab 09
+7e ae f7 cf
+15 d2 15 4f
+16 a6 88 3c
+
+---
+
+4. Initial AddRoundKey
+
+In this step, we XOR each byte of the State Matrix with the corresponding byte of the original key.
+
+XOR rules:
+
+- 0 XOR 0 = 0
+- 1 XOR 1 = 0
+- 0 XOR 1 = 1
+- 1 XOR 0 = 1
+
+Example:
+
+32 XOR 2b = 19
+43 XOR 7e = 3d
+
+We repeat this operation for all 16 bytes.
+
+Result:
+
+19 a0 9a e9
+3d f4 c6 f8
+e3 e2 8d 48
+be 2b 2a 08
+
+---
+
+5. SubBytes
+
+In this step, each byte is replaced with another byte using the AES S-box table.
+
+We use:
+
+- First hexadecimal digit = Row.
+- Second hexadecimal digit = Column.
+
+Examples:
+
+19 → d4
+3d → 27
+e3 → 11
+
+We repeat this for all bytes.
+
+Result:
+
+d4 e0 b8 1e
+27 bf b4 41
+11 98 5d 52
+ae f1 e5 30
+
+---
+
+6. ShiftRows
+
+In this step, we shift the rows of the State Matrix to the left.
+
+The shifting rules are:
+
+- Row 1: No shift.
+- Row 2: Shift left by 1 byte.
+- Row 3: Shift left by 2 bytes.
+- Row 4: Shift left by 3 bytes.
+
+Before ShiftRows:
+
+d4 e0 b8 1e
+27 bf b4 41
+11 98 5d 52
+ae f1 e5 30
+
+After ShiftRows:
+
+d4 e0 b8 1e
+bf b4 41 27
+5d 52 11 98
+30 ae f1 e5
+
+---
+
+7. MixColumns
+
+In this step, each column is processed separately using a fixed matrix.
+
+The constant matrix is:
+
+02 03 01 01
+01 02 03 01
+01 01 02 03
+03 01 01 02
+
+We multiply each column by this matrix using operations in GF(2⁸).
+
+First Column Example
+
+The first column is:
+
+d4
+bf
+5d
+30
+
+The first output byte is calculated as:
+
+(d4 × 02) XOR
+(bf × 03) XOR
+(5d × 01) XOR
+(30 × 01)
+
+The multiplication results are:
+
+d4 × 02 = b3
+bf × 03 = da
+5d × 01 = 5d
+30 × 01 = 30
+
+Now XOR the results:
+
+b3 XOR da XOR 5d XOR 30 = 04
+
+The same process is repeated to calculate the other bytes and columns.
+
+Result after MixColumns:
+
+04 e0 48 28
+66 cb f8 06
+81 19 d3 26
+e5 9a 7a 4c
+
+---
+
+8. AES Key Expansion
+
+Before continuing to AddRoundKey, we need to generate the new Round Key.
+
+AES does not use the original key in every round. It generates a new Round Key for each round.
+
+We use the original key to generate Round Key 1.
+
+Original Key
+
+w0   w1   w2   w3
+
+2b   28   ab   09
+7e   ae   f7   cf
+15   d2   15   4f
+16   a6   88   3c
+
+Step 1: Generate w0
+
+First, take the last column (w3):
+
+09
+cf
+4f
+3c
+
+1. RotWord
+
+Move the first byte to the bottom:
+
+09 cf 4f 3c
+
+↓
+
+cf 4f 3c 09
+
+2. SubBytes
+
+Use the AES S-box table to replace each byte:
+
+cf → 8a
+4f → 84
+3c → eb
+09 → 01
+
+Result:
+
+8a
+84
+eb
+01
+
+3. XOR with the first column (w0)
+
+8a XOR 2b = a1
+84 XOR 7e = fa
+eb XOR 15 = fe
+01 XOR 16 = 17
+
+Result:
+
+a1
+fa
+fe
+17
+
+4. XOR with Rcon
+
+For Round 1, Rcon is:
+
+01
+00
+00
+00
+
+Now:
+
+a1 XOR 01 = a0
+fa XOR 00 = fa
+fe XOR 00 = fe
+17 XOR 00 = 17
+
+New w0:
+
+a0
+fa
+fe
+17
+
+Step 2: Generate w1
+
+XOR the original w1 with the new w0.
+
+28 XOR a0 = 88
+ae XOR fa = 54
+d2 XOR fe = 2c
+a6 XOR 17 = b1
+
+New w1:
+
+88
+54
+2c
+b1
+
+Step 3: Generate w2
+
+XOR the original w2 with the new w1.
+
+ab XOR 88 = 23
+f7 XOR 54 = a3
+15 XOR 2c = 39
+88 XOR b1 = 39
+
+New w2:
+
+23
+a3
+39
+39
+
+Step 4: Generate w3
+
+XOR the original w3 with the new w2.
+
+09 XOR 23 = 2a
+cf XOR a3 = 6c
+4f XOR 39 = 76
+3c XOR 39 = 05
+
+New w3:
+
+2a
+6c
+76
+05
+
+Final Result: Round Key 1
+
+Combine the four new columns:
+
+a0 88 23 2a
+fa 54 a3 6c
+fe 2c 39 76
+17 b1 39 05
+
+This is the new Round Key 1.
+
+Rcon Values
+
+The following constants are used in AES-128:
+
+Round| Rcon
+1 | 01 00 00 00
+2 | 02 00 00 00
+3 | 04 00 00 00
+4 | 08 00 00 00
+5 | 10 00 00 00
+6 | 20 00 00 00
+7 | 40 00 00 00
+8 | 80 00 00 00
+9 | 1B 00 00 00
+10| 36 00 00 00
+
+The same key expansion operations are repeated to generate the keys for the other rounds.
+
+---
+
+9. AddRoundKey (After MixColumns)
+
+Now we return to the encryption process.
+
+We have:
+
+- The result of MixColumns.
+- The new Round Key 1.
+
+We XOR both matrices byte by byte.
+
+MixColumns Result:
+
+04 e0 48 28
+66 cb f8 06
+81 19 d3 26
+e5 9a 7a 4c
+
+Round Key 1:
+
+a0 88 23 2a
+fa 54 a3 6c
+fe 2c 39 76
+17 b1 39 05
+
+Example Calculations
+
+04 XOR a0 = a4
+66 XOR fa = 9c
+81 XOR fe = 7f
+e5 XOR 17 = f2
+
+We repeat the same operation for all bytes.
+
+Final Result of AddRoundKey:
+
+a4 68 6b 02
+9c 9f 5b 6a
+7f 35 ea 50
+f2 2b 43 49
+
+This is the result after the first main round.
+
+---
+
+10. Important Notes
+
+- AES uses a 128-bit block size.
+- AES-128 has 10 rounds.
+- The State Matrix has 4 rows and 4 columns.
+- SubBytes uses the S-box table.
+- ShiftRows shifts rows to the left.
+- MixColumns mixes bytes in each column.
+- AddRoundKey uses XOR.
+- Key Expansion generates a new key for every round.
+- The final round does not use MixColumns.
+
+Conclusion:
+
+AES is an important symmetric encryption algorithm. It uses several operations to transform plaintext into ciphertext and makes the encryption process more secure through substitution, shifting, mixing, and round keys.

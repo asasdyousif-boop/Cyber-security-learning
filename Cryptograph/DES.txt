@@ -1,0 +1,107 @@
+DES Algorithm – Step by Step Solution
+
+Step 1: Initial Permutation (IP)
+
+- Start with a 64-bit plaintext.
+- Apply the Initial Permutation (IP).
+- The bits are rearranged according to the IP table.
+
+Result: 64 bits in a new order.
+
+Step 2: Divide the Plaintext
+
+Divide the 64-bit result into two equal parts:
+
+- Left Half (L0): 32 bits.
+- Right Half (R0): 32 bits.
+
+Step 3: Expansion (E)
+
+- Take the right half (R0).
+- Expand it from 32 bits to 48 bits.
+- Some bits are repeated during this operation.
+
+Why? To make the right half the same size as the round key.
+
+Step 4: XOR Operation
+
+- Take the 48-bit expanded result.
+- XOR it with the 48-bit round key (K1).
+
+XOR Rules:
+
+Input| Output
+0 XOR 0| 0
+0 XOR 1| 1
+1 XOR 0| 1
+1 XOR 1| 0
+
+Step 5: S-Box Substitution
+
+- Divide the 48-bit result into 8 groups.
+- Each group contains 6 bits.
+- Pass each group through its corresponding S-Box.
+- Each S-Box converts 6 bits into 4 bits.
+
+Result: 32 bits.
+
+Step 6: P-Box Permutation
+
+- Take the 32-bit result from the S-Boxes.
+- Rearrange the bits using the P-Box table.
+
+Result: 32 bits in a new order.
+
+Step 7: XOR with the Left Half
+
+- Take the result from the P-Box.
+- XOR it with the original left half (L0).
+- This produces the new right half (R1).
+
+The new left half is the previous right half:
+
+- L1 = R0
+- R1 = L0 XOR f(R0, K1)
+
+Step 8: Repeat the Rounds
+
+Repeat Steps 3 to 7 for a total of 16 rounds.
+
+Each round uses a different 48-bit subkey.
+
+The general equations are:
+
+- Li = Ri-1
+- Ri = Li-1 XOR f(Ri-1, Ki)
+
+Step 9: Final Permutation (IP-1)
+
+- After completing 16 rounds, combine the two halves in reversed order (R16 followed by L16).
+- Apply the Inverse Initial Permutation (IP-1).
+
+Result: A 64-bit ciphertext.
+
+---
+
+Key Generation Steps
+
+DES also needs 16 round keys.
+
+1. Start with a 64-bit key.
+2. Apply PC-1 to remove 8 parity bits, leaving 56 bits.
+3. Divide the key into two parts, each containing 28 bits.
+4. Perform left circular shifts in each round.
+5. Apply PC-2 to generate a 48-bit round key.
+6. Repeat until you have 16 round keys.
+
+Important Notes
+
+- Plaintext = Original message.
+- Ciphertext = Encrypted message.
+- IP = Initial Permutation.
+- IP-1 = Inverse Initial Permutation.
+- XOR = Exclusive OR.
+- S-Box = Substitution.
+- P-Box = Permutation.
+- DES has 16 rounds.
+- Each round uses a different subkey.

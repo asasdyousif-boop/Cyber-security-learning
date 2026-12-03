@@ -1,0 +1,184 @@
+RSA Encryption Algorithm
+
+1. Introduction
+
+RSA is an asymmetric encryption algorithm developed by Ron Rivest, Adi Shamir, and Leonard Adleman in 1977.
+
+It uses two keys:
+
+- Public Key: Used for encryption.
+- Private Key: Used for decryption.
+
+RSA security depends on the difficulty of factoring large numbers into their prime factors.
+
+2. How RSA Works
+
+RSA has three main stages:
+
+1. Key Generation
+2. Encryption
+3. Decryption
+
+3. Key Generation Steps
+
+To generate RSA keys:
+
+1. Choose two prime numbers: "p" and "q".
+
+2. Calculate "n":
+   
+   "n = p * q"
+
+3. Calculate Euler's Totient:
+   
+   "φ(n) = (p - 1) * (q - 1)"
+
+4. Choose an integer "e" such that:
+   
+   "1 < e < φ(n)"
+   
+   "GCD(e, φ(n)) = 1"
+
+5. Calculate "d" such that:
+   
+   "d * e mod φ(n) = 1"
+
+6. Generate the keys:
+   
+   - Public Key = "(e, n)"
+   - Private Key = "(d, n)"
+
+4. Encryption
+
+To encrypt a message, use the public key.
+
+Formula:
+
+"C = M^e mod n"
+
+Where:
+
+- "M" = Original message
+- "e" = Public exponent
+- "n" = Modulus
+- "C" = Encrypted message
+
+5. Decryption
+
+To decrypt the ciphertext, use the private key.
+
+Formula:
+
+"M = C^d mod n"
+
+Where:
+
+- "C" = Encrypted message
+- "d" = Private exponent
+- "M" = Original message
+
+6. Important Notes
+
+- RSA is an asymmetric encryption algorithm.
+- The public key can be shared with everyone.
+- The private key must be kept secret.
+- The message must be smaller than "n".
+- RSA is used for secure communication and digital signatures.
+
+---
+
+RSA Problem Solving Steps
+
+When solving an RSA problem, follow these steps:
+
+1. Find "p" and "q".
+2. Calculate "n = p * q".
+3. Calculate "φ(n) = (p - 1) * (q - 1)".
+4. Find "e" such that "GCD(e, φ(n)) = 1".
+5. Find "d" using "d * e mod φ(n) = 1".
+6. Write the public and private keys.
+7. Encrypt using "C = M^e mod n".
+8. Decrypt using "M = C^d mod n".
+
+Solved Example
+
+Given:
+
+"p = 17, q = 11, M = 88"
+
+Step 1: Calculate n
+
+"n = p * q"
+
+"n = 17 * 11 = 187"
+
+Step 2: Calculate φ(n)
+
+"φ(n) = (p - 1) * (q - 1)"
+
+"φ(n) = 16 * 10 = 160"
+
+Step 3: Choose e
+
+Choose "e = 7".
+
+Because:
+
+"GCD(7, 160) = 1"
+
+Step 4: Calculate d
+
+We need:
+
+"d * e mod 160 = 1"
+
+"d * 7 mod 160 = 1"
+
+Choose "d = 23".
+
+Because:
+
+"23 * 7 = 161"
+
+"161 mod 160 = 1"
+
+Step 5: Generate Keys
+
+- Public Key = "(7, 187)"
+- Private Key = "(23, 187)"
+
+Step 6: Encryption
+
+Formula:
+
+"C = M^e mod n"
+
+Substitute:
+
+"C = 88^7 mod 187"
+
+"C = 11"
+
+The encrypted message is 11.
+
+Step 7: Decryption
+
+Formula:
+
+"M = C^d mod n"
+
+Substitute:
+
+"M = 11^23 mod 187"
+
+"M = 88"
+
+The original message is 88.
+
+Final Result
+
+- Original Message = "88"
+- Encrypted Message = "11"
+- Decrypted Message = "88"
+
+RSA successfully encrypts and decrypts the message.
