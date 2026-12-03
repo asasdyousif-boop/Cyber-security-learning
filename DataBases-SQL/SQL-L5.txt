@@ -1,0 +1,54 @@
+SQL Operators, UPDATE and DELETE
+
+In this lecture, I learned about SQL operators and how to use them to work with data in a database.
+
+1. SQL Operators
+
+There are four types of SQL operators:
+
+- Arithmetic: Used for calculations (+, -, *, /, %).
+- Comparison: Used to compare values (=, <>, >, <, >=, <=).
+- Logical: Used to combine conditions (AND, OR, NOT).
+- Special: Used for special conditions (BETWEEN, IN, LIKE, IS NULL, IS NOT NULL).
+
+2. WHERE Clause
+
+The "WHERE" clause is used to select specific records based on a condition.
+
+It can be used with SELECT, UPDATE, and DELETE.
+
+3. UPDATE
+
+The "UPDATE" command is used to change existing data in a table.
+
+Example:
+
+UPDATE Students
+SET status = 'Excellent'
+WHERE grade >= 80;
+
+4. DELETE
+
+The "DELETE" command is used to remove records from a table.
+
+Example:
+
+DELETE FROM Students
+WHERE grade < 50;
+
+We can also delete all records from a table using DELETE without WHERE.
+
+5. Practical Work
+
+In this lecture, I practiced:
+
+- Creating databases and tables.
+- Inserting multiple records.
+- Updating student information.
+- Deleting records.
+- Managing network devices using SQL.
+- Using different operators with WHERE.
+
+Summary
+
+I learned how to use SQL operators, update data, delete records, and work with different conditions in database tables.

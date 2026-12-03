@@ -1,0 +1,72 @@
+SQL - Lecture 6: Data Query Language (DQL)
+
+1. Data Query Language (DQL)
+
+DQL is used to retrieve data from a database. The main command is "SELECT".
+
+2. SELECT Statement
+
+The SELECT command is used to get data from one or more tables.
+
+- "SELECT *" : Gets all columns.
+- "SELECT column_name" : Gets a specific column.
+- "WHERE" : Filters data based on a condition.
+
+Example:
+
+SELECT * FROM employees;
+
+SELECT name, salary
+FROM employees;
+
+SELECT * FROM employees
+WHERE salary > 500;
+
+3. DISTINCT Keyword
+
+DISTINCT is used to remove duplicate values and show only unique results.
+
+Example:
+
+SELECT DISTINCT dept
+FROM employees;
+
+4. ORDER BY Clause
+
+ORDER BY is used to sort data.
+
+- "ASC" : Ascending order (A to Z).
+- "DESC" : Descending order (Z to A).
+
+Example:
+
+SELECT * FROM employees
+ORDER BY salary DESC;
+
+5. TOP Clause
+
+TOP is used to limit the number of rows returned by a query.
+
+Example:
+
+SELECT TOP 5 *
+FROM employees;
+
+6. Practical Example
+
+In this lecture, we created a database called "SecurityDB" and a table called "alerts".
+
+The table contains information about security alerts, such as type, IP address, status, priority, and date.
+
+We used SQL commands to:
+
+- Create the database and table.
+- Insert 8 records.
+- Filter alerts using "WHERE".
+- Show unique alert types using "DISTINCT".
+- Sort results using "ORDER BY".
+- Display only the first 3 results using "TOP".
+
+Conclusion
+
+In this lecture, I learned how to retrieve, filter, remove duplicate values, sort, and limit data using SQL.

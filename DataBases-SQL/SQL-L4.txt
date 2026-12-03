@@ -1,0 +1,65 @@
+SQL – Lecture 4: INSERT Statement
+
+1. Data Manipulation Language (DML)
+
+DML is used to work with the data stored in database tables.
+
+The main DML commands are:
+
+- "INSERT": Add new records.
+- "UPDATE": Modify existing records.
+- "DELETE": Remove records.
+
+2. INSERT Statement
+
+The "INSERT INTO" statement is used to add new rows to a table.
+
+We can insert one record or multiple records at the same time.
+
+There are two ways to use INSERT:
+
+First Syntax:
+
+INSERT INTO table_name
+VALUES (value1, value2, value3);
+
+Second Syntax:
+
+INSERT INTO table_name (column1, column2, column3)
+VALUES (value1, value2, value3);
+
+The second method allows us to specify the columns where we want to insert data.
+
+3. Example
+
+First, we create a table:
+
+CREATE TABLE users (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name VARCHAR(5),
+    email VARCHAR(30),
+    age INT
+);
+
+Then, we insert multiple records:
+
+INSERT INTO users (name, email, age)
+VALUES
+('Sara', 'sara@example.com', 25),
+('Zaid', 'zaid@example.com', 28),
+('Malak', 'malak@example.com', 22);
+
+To display all records:
+
+SELECT * FROM users;
+
+4. Important Note
+
+There is a difference between "INSERT INTO" and "ALTER TABLE ADD":
+
+- "INSERT INTO" is used to add new records (rows).
+- "ALTER TABLE ADD" is used to add a new column to a table.
+
+What I Learned
+
+In this lecture, I learned how to insert new records into database tables using SQL. I also learned how to insert multiple records in one statement and how to display the table data using SELECT.
