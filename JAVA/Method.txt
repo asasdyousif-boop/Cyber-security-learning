@@ -1,0 +1,99 @@
+Object Oriented Programming 
+
+1. Methods
+
+Methods are used to organize code and avoid repeating the same code many times.
+
+A method contains:
+
+- Method name
+- Parameters
+- Return type
+- Method body
+
+There are two types of methods:
+
+- Value-returning method: Returns a value using "return".
+- Void method: Does not return any value.
+
+2. Calling Methods
+
+To execute a method, we must call it using its name and pass the required arguments.
+
+Example:
+
+int result = max(3, 4);
+
+3. Method Overloading
+
+Method overloading means creating multiple methods with the same name but different parameters.
+
+For example, we can have different "max()" methods for integers and double numbers.
+
+4. Scope of Variables
+
+Scope means the part of the program where a variable can be used.
+
+- Global variable: Can be accessed in its defined area.
+- Local variable: Can only be used inside the block where it is declared.
+
+A variable cannot be accessed outside its scope.
+
+5. Math Class
+
+Java provides the "Math" class for mathematical operations.
+
+Some important methods:
+
+- "Math.max()" – Returns the larger number.
+- "Math.min()" – Returns the smaller number.
+- "Math.abs()" – Returns the absolute value.
+- "Math.random()" – Generates a random number.
+- "Math.pow()" – Calculates powers.
+- "Math.sqrt()" – Calculates the square root.
+- "Math.round()" – Rounds a number.
+
+6. Char and Unicode
+
+The "char" data type is used to store one character.
+
+Characters are represented using encoding systems such as ASCII and Unicode.
+
+We can read a character using:
+
+char ch = input.nextLine().charAt(0);
+
+Java also provides the "Character" class with useful methods:
+
+- "isDigit()" – Checks if a character is a digit.
+- "isLetter()" – Checks if it is a letter.
+- "isUpperCase()" – Checks uppercase letters.
+- "isLowerCase()" – Checks lowercase letters.
+- "toUpperCase()" – Converts to uppercase.
+- "toLowerCase()" – Converts to lowercase.
+
+7. String
+
+A String is a sequence of characters. In Java, "String" is a reference type.
+
+We can read strings using:
+
+- "next()" – Reads one word.
+- "nextLine()" – Reads a complete line.
+
+Some important String methods:
+
+- "length()" – Returns the number of characters.
+- "charAt()" – Gets a character by its index.
+- "concat()" – Joins two strings.
+- "toUpperCase()" – Converts text to uppercase.
+- "toLowerCase()" – Converts text to lowercase.
+- "trim()" – Removes spaces from both sides.
+- "equals()" – Compares string contents.
+- "substring()" – Gets part of a string.
+- "indexOf()" – Finds a character or substring.
+- "lastIndexOf()" – Finds the last occurrence.
+
+Conclusion
+
+In this lecture, I learned about Java methods, method overloading, variable scope, mathematical functions, characters, Unicode, and String operations. These topics help me write better organized Java programs and work with different types of data.

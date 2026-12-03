@@ -1,0 +1,76 @@
+Object Oriented Programming
+
+Arrays 
+
+1. What is an Array?
+
+An array is used to store many values in one variable. All values must have the same data type.
+
+The size of an array is fixed.
+
+2. Creating an Array
+
+We can create an array using the "new" keyword.
+
+int[] numbers = new int[5];
+
+We can also add values directly:
+
+int[] numbers = {10, 20, 30, 40, 50};
+
+3. Accessing Array Elements
+
+We use an index to get an element from an array.
+
+- The first index is 0.
+- The last index is "length - 1".
+
+Example:
+
+System.out.println(numbers[0]);
+
+4. Working with Arrays
+
+We use loops to work with arrays, such as:
+
+- Reading values.
+- Printing values.
+- Finding the sum.
+- Finding the largest and smallest values.
+
+5. Copying Arrays
+
+We can copy array elements using a "for" loop or "System.arraycopy()".
+
+Using "a2 = a1" only copies the reference, not the array elements.
+
+6. Arrays and Methods
+
+We can send an array to a method and use it inside the method.
+
+A method can also return an array.
+
+7. For-Each Loop
+
+The for-each loop is an easy way to read all array elements.
+
+for (int x : numbers) {
+    System.out.println(x);
+}
+
+8. Searching Arrays
+
+There are two types of searching:
+
+- Linear Search: Checks elements one by one.
+- Binary Search: Searches using the middle element. The array must be sorted.
+
+9. Selection Sort
+
+Selection Sort is used to sort array elements.
+
+It finds the smallest element and swaps it with the first element. It repeats this process until the array is sorted.
+
+Conclusion
+
+In this lecture, I learned how to create arrays, use loops with arrays, copy arrays, work with methods, search for elements, and sort arrays using Selection Sort.
