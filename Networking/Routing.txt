@@ -1,0 +1,67 @@
+Routing
+
+What is Routing?
+
+Routing is the process of choosing the best path for sending data packets from one network to another.
+
+It is performed by a device called a Router.
+
+What is a Router?
+
+A router is a networking device that connects different networks and forwards data packets between them using IP addresses.
+
+How Does Routing Work?
+
+1. A device sends a data packet.
+2. The router checks the destination IP address.
+3. It looks at its routing table.
+4. It chooses the best available path.
+5. It forwards the packet to the next device or network.
+
+Routing Table
+
+A routing table is a list of network routes stored in a router. It contains information such as:
+
+- Destination Network
+- Subnet Mask
+- Next Hop
+- Exit Interface
+- Metric
+
+Types of Routing
+
+1. Static Routing
+
+Routes are manually configured by the network administrator.
+
+- Simple to configure in small networks.
+- Does not change automatically.
+- Requires manual updates.
+
+2. Dynamic Routing
+
+Routers automatically learn and update routes using routing protocols.
+
+- Automatically updates routes.
+- Useful for large networks.
+- Requires more resources.
+
+3. Default Routing
+
+A router uses a default route when it does not find a specific route for the destination network.
+
+Common Routing Protocols
+
+- RIP: Uses hop count to choose the best path.
+- OSPF: Uses cost to find the best path.
+- EIGRP: Uses multiple metrics to select routes.
+- BGP: Exchanges routing information between different autonomous systems on the Internet.
+
+Routing vs Switching
+
+- Routing: Connects different networks using IP addresses (Layer 3).
+- Switching: Connects devices within a network using MAC addresses (Layer 2).
+
+Conclusion
+
+Routing is an important part of networking because it allows different networks to communicate and helps data reach its correct destination.
