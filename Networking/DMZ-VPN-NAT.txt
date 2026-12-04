@@ -1,0 +1,54 @@
+DMZ, VPN, and NAT
+
+1. DMZ (Demilitarized Zone)
+
+A DMZ is a separate network between the internal network and the external network (Internet).
+
+It is used to protect the internal network by placing public servers, such as Web Servers and Mail Servers, in a separate area.
+
+Main Benefits:
+
+- Adds an extra layer of security.
+- Protects the internal network.
+- Controls access between networks.
+- Allows external users to access public services safely.
+
+2. VPN (Virtual Private Network)
+
+A VPN creates a secure connection over the Internet between a user and a private network.
+
+It uses encryption to protect data while it is being transferred.
+
+Main Benefits:
+
+- Protects data from being accessed by others.
+- Provides secure remote access.
+- Helps protect privacy.
+- Allows users to connect to private networks remotely.
+
+Example: An employee can use a VPN to access the company's network from home.
+
+3. NAT (Network Address Translation)
+
+NAT is a technique used by routers to translate private IP addresses into public IP addresses and vice versa.
+
+It allows multiple devices in a private network to share one public IP address when accessing the Internet.
+
+Main Benefits:
+
+- Saves public IP addresses.
+- Allows multiple devices to access the Internet.
+- Hides internal private IP addresses.
+- Helps manage network communication.
+
+Types of NAT:
+
+- Static NAT: Maps one private IP address to one public IP address.
+- Dynamic NAT: Maps private IP addresses to available public IP addresses from a pool.
+- PAT (Port Address Translation): Allows multiple devices to share one public IP address using different port numbers.
+
+Summary
+
+- DMZ: Separates public services from the internal network.
+- VPN: Creates a secure connection over the Internet.
+- NAT: Translates IP addresses to allow communication between private and public networks.
