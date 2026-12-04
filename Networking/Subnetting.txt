@@ -1,0 +1,128 @@
+Subnetting
+
+1. What is an IP Address?
+
+An IP Address (Internet Protocol Address) is a unique logical address assigned to a device on a network to identify it and communicate with other devices.
+
+An IPv4 address consists of 32 bits, divided into 4 octets.
+
+Example:
+"192.168.1.10"
+
+Each octet contains 8 bits, and its value ranges from 0 to 255.
+
+2. IP Address Classes
+
+IPv4 addresses are traditionally divided into 5 classes:
+
+Class| First Octet Range| Default Subnet Mask
+A    |      1 – 126     | 255.0.0.0
+B    |     128 – 191    | 255.255.0.0
+C    |     192 – 223    | 255.255.255.0
+D    |     224 – 239    | Multicast
+E    |     240 – 255    | Experimental
+
+Note:
+
+- Class A is used for large networks.
+- Class B is used for medium networks.
+- Class C is used for small networks.
+- Class D is used for multicast.
+- Class E is reserved for experimental purposes.
+
+3. What is Subnetting?
+
+Subnetting is the process of dividing one large network into smaller networks called subnets.
+
+Why do we use Subnetting?
+
+- Reduce network traffic.
+- Improve network management.
+- Use IP addresses more efficiently.
+- Improve network organization.
+
+4. What is CIDR?
+
+CIDR stands for Classless Inter-Domain Routing.
+
+It is a method used to represent an IP address with a prefix that shows how many bits are used for the network part.
+
+Example:
+
+"192.168.1.0/24"
+
+The number "/24" means that the first 24 bits are used for the network, and the remaining 8 bits are used for hosts.
+
+5. Important Subnetting Formulas
+
+1. Number of Hosts:
+
+Number of usable hosts = 2^h - 2
+
+Where h is the number of host bits.
+
+2. Number of Subnets:
+
+Number of subnets = 2^s
+
+Where s is the number of borrowed bits.
+
+Note: The subtraction of 2 in the host formula is for the network address and broadcast address.
+
+6. How to Solve Subnetting Problems
+
+Example:
+
+Given the network:
+
+"192.168.1.0/24"
+
+We need to divide it into 4 subnets.
+
+Step 1: Find the borrowed bits.
+
+Number of subnets = 2^s
+
+2^2 = 4
+
+So, we borrow 2 bits.
+
+Step 2: Find the new CIDR.
+
+Old prefix = /24
+
+New prefix = 24 + 2 = /26
+
+Step 3: Find the new subnet mask.
+
+/26 = 255.255.255.192
+
+Step 4: Find the number of hosts.
+
+Host bits = 32 - 26 = 6
+
+Usable hosts = 2^6 - 2 = 62
+
+Step 5: Find the subnet ranges.
+
+Block size = 256 - 192 = 64
+
+The four subnets are:
+
+Subnet| Network Address| First Host| Last Host| Broadcast
+1     |   192.168.1.0  |    .1     |    .62   |  .63
+2     |   192.168.1.64 |    .65    |    .126  |  .127
+3     |   192.168.1.128|    .129   |    .190  |  .191
+4     |   192.168.1.192|    .193   |    .254  |  .255
+
+7. Important Terms
+
+- Network Address: The first address of a subnet. It identifies the network.
+- Broadcast Address: The last address of a subnet. It is used to send data to all devices in that subnet.
+- Subnet Mask: Defines which part of an IP address belongs to the network and which part belongs to hosts.
+- Default Gateway: The device that connects a local network to other networks.
+- Host: Any device connected to a network.
+
+Conclusion
+
+Subnetting is an important networking skill. Understanding IP addresses, subnet masks, CIDR, and subnet calculations helps us design and manage networks more efficiently.

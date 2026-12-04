@@ -1,0 +1,51 @@
+Firewall
+
+What is a Firewall?
+
+A firewall is a security system that monitors and controls incoming and outgoing network traffic. It protects computers and networks from unauthorized access based on predefined security rules.
+
+Types of Firewalls
+
+There are five main types of firewalls:
+
+1. Packet Filtering Firewall
+
+- Checks network packets based on IP addresses, ports, and protocols.
+- Allows or blocks packets according to security rules.
+- It is simple and fast.
+
+2. Stateful Inspection Firewall
+
+- Monitors active network connections.
+- Checks packets and remembers the state of each connection.
+- Provides better security than basic packet filtering.
+
+3. Proxy Firewall
+
+- Works as an intermediary between users and the internet.
+- Receives requests and forwards them to the destination.
+- Hides the internal network from external systems.
+
+4. Circuit-Level Gateway
+
+- Monitors connections between devices.
+- Checks whether a connection is allowed.
+- Does not inspect the actual content of packets.
+
+5. Next-Generation Firewall (NGFW)
+
+- Provides advanced network protection.
+- Can detect and block different types of attacks.
+- Includes features like application control and intrusion prevention (IPS).
+
+Why Do We Use Firewalls?
+
+- Protect networks from unauthorized access.
+- Block suspicious network traffic.
+- Reduce the risk of cyber attacks.
+- Control incoming and outgoing connections.
+- Improve network security.
+
+Conclusion
+
+A firewall is an important part of network security. Different types of firewalls provide different levels of protection, and they help keep computers and networks safe.
