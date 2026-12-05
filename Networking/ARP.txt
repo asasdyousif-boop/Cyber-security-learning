@@ -1,0 +1,35 @@
+ARP (Address Resolution Protocol)
+
+What is ARP?
+
+ARP stands for Address Resolution Protocol. It is used to find the MAC address of a device using its IP address within a local network (LAN).
+
+How ARP Works
+
+1. A device checks its ARP cache to see if the MAC address is already known.
+2. If not found, it sends an ARP Request to all devices in the local network (Broadcast).
+3. The device with the matching IP address sends an ARP Reply containing its MAC address.
+4. The sender stores the IP-to-MAC mapping in its ARP cache.
+
+Types of ARP
+
+- ARP Request: Asks for the MAC address of a specific IP address.
+- ARP Reply: Sends the MAC address back to the requesting device.
+- Gratuitous ARP: A device announces its own IP-to-MAC mapping to the network.
+
+ARP Security
+
+ARP does not provide authentication, so attackers can use ARP Spoofing (ARP Poisoning) to send fake ARP messages and associate their MAC address with another device's IP address.
+
+This attack can be used for Man-in-the-Middle (MITM) attacks.
+
+Important Notes
+
+- ARP works between IPv4 and MAC addresses.
+- ARP operates at the Network Access layer in the TCP/IP model.
+- ARP is used in IPv4 networks, while IPv6 uses NDP instead.
+- ARP requests are broadcast, while ARP replies are usually unicast.
+
+Conclusion
+
+ARP is an important protocol in local networks because it helps devices communicate by translating IP addresses into MAC addresses.
