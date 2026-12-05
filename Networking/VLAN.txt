@@ -1,0 +1,46 @@
+VLAN (Virtual Local Area Network)
+
+What is VLAN?
+
+VLAN stands for Virtual Local Area Network. It is a technology used to divide one physical network into multiple logical networks.
+
+Each VLAN works as a separate network, even if the devices are connected to the same switch.
+
+Why Do We Use VLAN?
+
+- Improve network security.
+- Reduce broadcast traffic.
+- Organize devices into different groups.
+- Improve network performance.
+- Make network management easier.
+
+Types of VLAN
+
+1. Default VLAN: The VLAN assigned to switch ports by default (usually VLAN 1).
+2. Data VLAN: Used to carry normal user data.
+3. Management VLAN: Used to manage network devices.
+4. Voice VLAN: Used for voice traffic such as IP phones.
+5. Native VLAN: Used to carry untagged traffic on a trunk link.
+
+VLAN Ports
+
+- Access Port: Carries traffic for only one VLAN. Usually connects to end devices.
+- Trunk Port: Carries traffic from multiple VLANs between network devices.
+
+VLAN Tagging
+
+VLAN tagging is used to identify which VLAN a frame belongs to. IEEE 802.1Q is the standard used for VLAN tagging.
+
+Example
+
+A company can divide its network into different VLANs:
+
+- VLAN 10: HR Department
+- VLAN 20: IT Department
+- VLAN 30: Finance Department
+
+Each department works in a separate logical network.
+
+Inter-VLAN Routing
+
+Devices in different VLANs cannot communicate directly by default. Inter-VLAN Routing is used to allow communication between different VLANs through a router or Layer 3 switch.
