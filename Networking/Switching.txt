@@ -1,0 +1,47 @@
+Switching
+
+What is Switching?
+
+Switching is a networking process used to connect devices within the same network (LAN) and allow them to communicate with each other.
+
+What is a Switch?
+
+A switch is a network device that connects computers, printers, servers, and other devices in a local network.
+
+How Does Switching Work?
+
+1. A switch receives a data frame from a device.
+2. It reads the source MAC address and stores it in its MAC address table.
+3. It checks the destination MAC address.
+4. It forwards the frame to the correct port.
+5. If the destination is unknown, it sends the frame to all ports except the source port.
+
+Types of Switching
+
+- Store-and-Forward: Receives the entire frame, checks for errors, then forwards it.
+- Cut-Through: Starts forwarding the frame before receiving it completely.
+- Fragment-Free: Checks the first 64 bytes before forwarding the frame.
+
+Types of Switches
+
+- Unmanaged Switch: Works automatically without configuration.
+- Managed Switch: Can be configured and controlled by a network administrator.
+- Layer 2 Switch: Uses MAC addresses to forward frames.
+- Layer 3 Switch: Uses both MAC addresses and IP addresses to forward traffic between networks.
+
+Advantages of Switching
+
+- Reduces network traffic.
+- Improves network performance.
+- Connects multiple devices.
+- Reduces collisions.
+- Supports VLANs in managed switches.
+
+Switching vs Routing
+
+- Switching: Connects devices within a local network using MAC addresses.
+- Routing: Connects different networks using IP addresses.
+
+Conclusion
+
+Switching is an important part of computer networks. It helps devices communicate efficiently and reduces unnecessary network traffic.
