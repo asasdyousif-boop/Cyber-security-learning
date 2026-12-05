@@ -1,0 +1,61 @@
+OSPF (Open Shortest Path First)
+
+What is OSPF?
+
+OSPF is a dynamic routing protocol used to find the best path for sending data between networks. It works inside an Autonomous System (AS) and uses the Shortest Path First (SPF) algorithm.
+
+How Does OSPF Work?
+
+- Routers exchange information about connected networks.
+- Each router builds a Link-State Database (LSDB).
+- OSPF uses the Dijkstra algorithm to calculate the shortest path.
+- The best route is added to the routing table.
+
+OSPF Characteristics
+
+- It is a Link-State routing protocol.
+- It uses Cost to choose the best path.
+- It has a fast convergence time.
+- It supports VLSM and CIDR.
+- It uses IP Protocol number 89.
+- It supports authentication.
+- It has no hop count limit like RIP.
+
+OSPF Areas
+
+OSPF divides large networks into smaller areas to make routing more efficient.
+
+- Area 0: The backbone area.
+- Other Areas: Must connect to Area 0 in a standard multi-area OSPF design.
+
+OSPF Router Types
+
+- Internal Router: All interfaces belong to the same area.
+- Backbone Router: Has an interface in Area 0.
+- ABR: Connects two or more areas.
+- ASBR: Connects OSPF to another routing system.
+
+OSPF Metric
+
+OSPF uses Cost as its metric. The cost is usually based on interface bandwidth. The lower the total cost, the better the path.
+
+OSPF Neighbor Relationship
+
+OSPF routers must become neighbors before exchanging routing information. They use Hello packets to discover and maintain neighbor relationships.
+
+OSPF Packet Types
+
+1. Hello
+2. Database Description (DBD)
+3. Link-State Request (LSR)
+4. Link-State Update (LSU)
+5. Link-State Acknowledgment (LSAck)
+
+OSPF Versions
+
+- OSPFv2: Used for IPv4 networks.
+- OSPFv3: Mainly used for IPv6 networks.
+
+Why is OSPF Important?
+
+OSPF is widely used in medium and large networks because it provides fast route updates, chooses efficient paths, and supports complex network designs.

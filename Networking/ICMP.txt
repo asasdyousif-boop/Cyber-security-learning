@@ -1,0 +1,39 @@
+ICMP (Internet Control Message Protocol)
+
+What is ICMP?
+
+ICMP is a network protocol used to send error messages and diagnostic information between devices in a network.
+
+It works with IP and helps identify network problems. It does not transfer user data like TCP or UDP.
+
+Main Functions of ICMP
+
+- Error Reporting: Reports problems such as unreachable destinations.
+- Network Diagnostics: Helps check network connectivity.
+- Troubleshooting: Helps identify network communication problems.
+
+Common ICMP Messages
+
+- Echo Request: Sent to check if a device is reachable.
+- Echo Reply: Sent as a response to an Echo Request.
+- Destination Unreachable: Indicates that a destination cannot be reached.
+- Time Exceeded: Sent when a packet's TTL reaches zero.
+
+Common ICMP Tools
+
+- Ping: Uses ICMP Echo Request and Echo Reply to test connectivity.
+- Traceroute: Uses TTL and ICMP messages to discover the path packets take through a network.
+
+ICMP and Security
+
+ICMP is useful for network troubleshooting, but attackers can also misuse it for:
+
+- ICMP Flood attacks.
+- Network scanning.
+- ICMP Tunneling.
+
+Firewalls can control or block certain ICMP messages to improve network security.
+
+Conclusion
+
+ICMP is an important protocol for network communication and troubleshooting. It helps devices report errors and check connectivity between networks.
